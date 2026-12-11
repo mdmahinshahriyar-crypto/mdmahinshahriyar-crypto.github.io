@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MS Social</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="auth-view" hidden>
+  <div class="auth-wrap">
+    <div class="auth-hero">
+      <div class="logo big"><span class="mark">MS</span> Social</div>
+      <p>Connect. Share. Communicate.<br>Build your community.</p>
+    </div>
+    <div class="card auth-card">
+      <div class="tabs"><button id="tab-login" class="active">Log in</button><button id="tab-register">Sign up</button></div>
+      <form id="login-form">
+        <input name="identifier" placeholder="Email or username" required autocomplete="username">
+        <input name="password" type="password" placeholder="Password" required autocomplete="current-password">
+        <button class="btn primary" type="submit">Log in</button>
+      </form>
+      <form id="register-form" hidden>
+        <input name="full_name" placeholder="Full name" required maxlength="80">
+        <input name="username" placeholder="Username" required maxlength="30">
+        <input name="email" type="email" placeholder="Email" required>
+        <input name="password" type="password" placeholder="Password (min 8 characters)" required minlength="8" autocomplete="new-password">
+        <button class="btn primary" type="submit">Create account</button>
+      </form>
+      <p id="auth-error" class="error"></p>
+    </div>
+  </div>
+</div>
+
+<div id="app-view" hidden>
+  <header class="topbar">
+    <div class="logo"><span class="mark">MS</span> Social</div>
+    <div class="top-actions">
+      <button id="theme-toggle" class="btn ghost" title="Toggle theme">🌓</button>
+      <span id="me-name"></span>
+      <button id="logout" class="btn ghost">Log out</button>
+    </div>
+  </header>
+  <main class="layout">
+    <aside class="sidebar card">
+      <div id="me-card"></div>
+      <p class="muted">More features (friends, messages, notifications) are coming in the next phases.</p>
+    </aside>
+    <section class="feed">
+      <form id="post-form" class="card">
+        <textarea name="content" placeholder="What's on your mind?" maxlength="2000" required></textarea>
+        <div class="row"><button class="btn primary" type="submit">Post</button></div>
+      </form>
+      <div id="posts"></div>
+    </section>
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
